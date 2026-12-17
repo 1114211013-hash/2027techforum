@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2027 未來科技論壇 — 探索 AI、量子運算與永續科技的未來趨勢。">
+  <title>2027 未來科技論壇</title>
+
+  <!-- Bootstrap 5.3 與 Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Noto Sans TC 字體 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --brand-blue: #2f80ed;
+      --brand-cyan: #56ccf2;
+      --ink: #14213d;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans TC", sans-serif;
+      color: var(--ink);
+      padding-top: 72px;
+      position: relative;
+    }
+    section { scroll-margin-top: 72px; }
+
+    /* 固定導覽列的毛玻璃效果 */
+    .navbar-glass {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 4px 24px rgba(20, 33, 61, 0.06);
+    }
+    .navbar-brand { letter-spacing: 0.5px; }
+    .nav-link { font-weight: 500; }
+    .nav-link.active { color: var(--brand-blue) !important; }
+
+    /* Hero 背景圖與漸層遮罩 */
+    .hero-section {
+      min-height: calc(100vh - 72px);
+      background:
+        linear-gradient(135deg, rgba(20, 33, 61, 0.92), rgba(47, 128, 237, 0.72)),
+        url("https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1800&q=85") center/cover no-repeat;
+      color: #fff;
+      display: flex;
+      align-items: center;
+    }
+
+    .section-heading { position: relative; display: inline-block; }
+    .section-heading::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 56px;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--brand-blue), var(--brand-cyan));
+    }
+
+    .agenda-card { border: 0; border-left: 4px solid var(--brand-blue); }
+    .agenda-time {
+      min-width: 96px;
+      color: var(--brand-blue);
+      font-weight: 700;
+    }
+
+    .speaker-card { border: 0; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .speaker-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 1rem 2rem rgba(20, 33, 61, 0.12) !important;
+    }
+    .speaker-avatar {
+      width: 112px;
+      height: 112px;
+      object-fit: cover;
+      border: 5px solid #fff;
+      box-shadow: 0 8px 24px rgba(20, 33, 61, 0.12);
+    }
+
+    .info-card { height: 100%; border: 0; }
+    .map-wrap { min-height: 220px; overflow: hidden; }
+    .map-wrap iframe { width: 100%; height: 220px; border: 0; }
+
+    .contact-section { background: #f4f7fb; }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--brand-cyan);
+      box-shadow: 0 0 0 0.25rem rgba(86, 204, 242, 0.20);
+    }
+
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--brand-cyan) !important; }
+
+    @media (max-width: 575.98px) {
+      .hero-section { text-align: center; }
+      .agenda-time { margin-bottom: 0.5rem; }
+    }
+  </style>
+</head>
+
+<!-- body 加入 ScrollSpy，並設定導覽列偏移量與監測區塊 -->
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100" tabindex="0">
+
+  <!-- 1. 固定置頂導覽列 -->
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-light navbar-glass fixed-top" aria-label="主要導覽">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="#hero" aria-label="回到首頁">
+        <i class="bi bi-stars me-1"></i> 2027 TECH Forum
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+              aria-controls="navbarContent" aria-expanded="false" aria-label="切換導覽選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#hero">首頁</a></li>
+          <li class="nav-item"><a class="nav-link" href="#agenda">議程</a></li>
+          <li class="nav-item"><a class="nav-link" href="#speakers">講者</a></li>
+          <li class="nav-item"><a class="nav-link" href="#info">活動資訊</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">聯絡我們</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <a class="btn btn-primary rounded-pill px-3" href="#contact">
+              <i class="bi bi-ticket-perforated me-1"></i>立即報名
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 2. Hero 開頭區 -->
+    <section id="hero" class="hero-section">
+      <div class="container py-5">
+        <div class="row align-items-center">
+          <div class="col-lg-8 col-xl-7">
+            <div class="d-flex flex-wrap gap-2 mb-4 justify-content-lg-start justify-content-center">
+              <span class="badge rounded-pill text-bg-light px-3 py-2">
+                <i class="bi bi-calendar-event me-1"></i>2027年5月21–22日
+              </span>
+              <span class="badge rounded-pill text-bg-light px-3 py-2">
+                <i class="bi bi-geo-alt me-1"></i>台北南港展覽館
+              </span>
+            </div>
+            <h1 class="display-3 fw-bold mb-4">2027 未來科技論壇</h1>
+            <p class="lead fs-4 mb-4 opacity-75">匯聚全球頂尖創新者，解鎖 AI、量子運算與永續科技的下一個十年。</p>
+            <div class="d-flex flex-wrap gap-3 justify-content-lg-start justify-content-center">
+              <a href="#agenda" class="btn btn-light btn-lg px-4 rounded-pill">
+                查看議程 <i class="bi bi-arrow-down ms-1"></i>
+              </a>
+              <a href="#contact" class="btn btn-outline-light btn-lg px-4 rounded-pill">
+                立即報名 <i class="bi bi-ticket-perforated ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 議程區 -->
+    <section id="agenda" class="py-5 bg-white">
+      <div class="container py-lg-4">
+        <div class="text-center mb-5">
+          <h2 class="section-heading fw-bold">年度議程</h2>
+          <p class="text-secondary mt-4 mb-0">兩天沉浸式內容，從技術洞察到產業實踐。</p>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12">
+            <article class="card agenda-card shadow-sm">
+              <div class="card-body d-md-flex align-items-md-start p-4">
+                <time class="agenda-time me-md-4">09:00–09:45</time>
+                <div class="flex-grow-1">
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <h3 class="h5 mb-0">開幕主題：人機協作的新世代</h3>
+                    <span class="badge text-bg-primary rounded-pill">主題演講</span>
+                  </div>
+                  <p class="text-secondary mb-2">重新定義專業能力、創造力與生成式 AI 的共同工作模式。</p>
+                  <span class="small fw-semibold"><i class="bi bi-person-circle me-1"></i>林芷晴｜未來研究院院長</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-12">
+            <article class="card agenda-card shadow-sm">
+              <div class="card-body d-md-flex align-items-md-start p-4">
+                <time class="agenda-time me-md-4">10:15–11:15</time>
+                <div class="flex-grow-1">
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <h3 class="h5 mb-0">代理式 AI 如何重塑企業流程</h3>
+                    <span class="badge text-bg-info rounded-pill">技術論壇</span>
+                  </div>
+                  <p class="text-secondary mb-2">從工作流設計、安全治理到落地案例，解析企業級代理系統。</p>
+                  <span class="small fw-semibold"><i class="bi bi-person-circle me-1"></i>陳宇軒｜AI 平台技術長</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-12">
+            <article class="card agenda-card shadow-sm">
+              <div class="card-body d-md-flex align-items-md-start p-4">
+                <time class="agenda-time me-md-4">13:00–14:00</time>
+                <div class="flex-grow-1">
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <h3 class="h5 mb-0">量子運算走向實用化的關鍵節點</h3>
+                    <span class="badge text-bg-warning rounded-pill">前沿科學</span>
+                  </div>
+                  <p class="text-secondary mb-2">探索糾錯、硬體架構與產業應用的最新進展與商業化時程。</p>
+                  <span class="small fw-semibold"><i class="bi bi-person-circle me-1"></i>Dr. Emily Chen｜量子計算首席科學家</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-12">
+            <article class="card agenda-card shadow-sm">
+              <div class="card-body d-md-flex align-items-md-start p-4">
+                <time class="agenda-time me-md-4">14:30–15:30</time>
+                <div class="flex-grow-1">
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <h3 class="h5 mb-0">永續城市：資料驅動的韌性設計</h3>
+                    <span class="badge text-bg-success rounded-pill">永續創新</span>
+                  </div>
+                  <p class="text-secondary mb-2">透過數位雙生與智慧基礎設施，打造低碳且更具韌性的城市。</p>
+                  <span class="small fw-semibold"><i class="bi bi-person-circle me-1"></i>王若愈｜智慧城市顧問</span>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col-12">
+            <article class="card agenda-card shadow-sm">
+              <div class="card-body d-md-flex align-items-md-start p-4">
+                <time class="agenda-time me-md-4">16:00–17:00</time>
+                <div class="flex-grow-1">
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <h3 class="h5 mb-0">圓桌對話：科技創新與社會責任</h3>
+                    <span class="badge text-bg-secondary rounded-pill">圓桌</span>
+                  </div>
+                  <p class="text-secondary mb-2">產業領袖與政策研究者共同討論公平、透明與未來治理框架。</p>
+                  <span class="small fw-semibold"><i class="bi bi-person-circle me-1"></i>論壇全體講者｜主持人：林芷晴</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 講者區：使用指定的 row-cols 響應式網格 -->
+    <section id="speakers" class="py-5 bg-light">
+      <div class="container py-lg-4">
+        <div class="text-center mb-5">
+          <h2 class="section-heading fw-bold">重量級講者</h2>
+          <p class="text-secondary mt-4 mb-0">跨越產業與學術，帶來最前沿的實戰觀點。</p>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+          <div class="col">
+            <article class="card speaker-card h-100 text-center shadow-sm">
+              <div class="card-body p-4">
+                <img class="speaker-avatar rounded-circle mb-3" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=300&q=80" alt="林芷晴講者照片">
+                <h3 class="h5 fw-bold mb-1">林芷晴</h3>
+                <p class="text-primary fw-semibold small mb-3">未來研究院院長</p>
+                <p class="text-secondary small">專注科技趨勢、數位轉型與組織創新，長期協助企業制定未來策略。</p>
+                <div class="d-flex justify-content-center gap-3 fs-5">
+                  <a href="#" class="text-secondary" aria-label="林芷晴的 LinkedIn"><i class="bi bi-linkedin"></i></a>
+                  <a href="#" class="text-secondary" aria-label="林芷晴的 X"><i class="bi bi-twitter-x"></i></a>
+                  <a href="mailto:jerry.lin@example.com" class="text-secondary" aria-label="寄信給林芷晴"><i class="bi bi-envelope"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card speaker-card h-100 text-center shadow-sm">
+              <div class="card-body p-4">
+                <img class="speaker-avatar rounded-circle mb-3" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80" alt="陳宇軒講者照片">
+                <h3 class="h5 fw-bold mb-1">陳宇軒</h3>
+                <p class="text-primary fw-semibold small mb-3">AI 平台技術長</p>
+                <p class="text-secondary small">帶領企業級生成式 AI 平台開發，專長為模型治理與代理式系統架構。</p>
+                <div class="d-flex justify-content-center gap-3 fs-5">
+                  <a href="#" class="text-secondary" aria-label="陳宇軒的 LinkedIn"><i class="bi bi-linkedin"></i></a>
+                  <a href="#" class="text-secondary" aria-label="陳宇軒的 GitHub"><i class="bi bi-github"></i></a>
+                  <a href="mailto:yuhsuan.chen@example.com" class="text-secondary" aria-label="寄信給陳宇軒"><i class="bi bi-envelope"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card speaker-card h-100 text-center shadow-sm">
+              <div class="card-body p-4">
+                <img class="speaker-avatar rounded-circle mb-3" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80" alt="Emily Chen講者照片">
+                <h3 class="h5 fw-bold mb-1">Dr. Emily Chen</h3>
+                <p class="text-primary fw-semibold small mb-3">量子計算首席科學家</p>
+                <p class="text-secondary small">專研量子糾錯與高效能運算應用，曾參與多項國際量子計畫。</p>
+                <div class="d-flex justify-content-center gap-3 fs-5">
+                  <a href="#" class="text-secondary" aria-label="Emily Chen 的 LinkedIn"><i class="bi bi-linkedin"></i></a>
+                  <a href="#" class="text-secondary" aria-label="Emily Chen 的 X"><i class="bi bi-twitter-x"></i></a>
+                  <a href="mailto:emily.chen@example.com" class="text-secondary" aria-label="寄信給 Emily Chen"><i class="bi bi-envelope"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card speaker-card h-100 text-center shadow-sm">
+              <div class="card-body p-4">
+                <img class="speaker-avatar rounded-circle mb-3" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="王若愉講者照片">
+                <h3 class="h5 fw-bold mb-1">王若愉</h3>
+                <p class="text-primary fw-semibold small mb-3">智慧城市顧問</p>
+                <p class="text-secondary small">協助全球城市導入數位雙生、能源管理與韌性基礎設施解決方案。</p>
+                <div class="d-flex justify-content-center gap-3 fs-5">
+                  <a href="#" class="text-secondary" aria-label="王若愉的 LinkedIn"><i class="bi bi-linkedin"></i></a>
+                  <a href="#" class="text-secondary" aria-label="王若愉的 Instagram"><i class="bi bi-instagram"></i></a>
+                  <a href="mailto:ruyu.wang@example.com" class="text-secondary" aria-label="寄信給王若愉"><i class="bi bi-envelope"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card speaker-card h-100 text-center shadow-sm">
+              <div class="card-body p-4">
+                <img class="speaker-avatar rounded-circle mb-3" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Alex Morgan講者照片">
+                <h3 class="h5 fw-bold mb-1">Alex Morgan</h3>
+                <p class="text-primary fw-semibold small mb-3">氣候科技創業家</p>
+                <p class="text-secondary small">致力於碳移除與綠色材料創新，曾入選全球科技領袖名單。</p>
+                <div class="d-flex justify-content-center gap-3 fs-5">
+                  <a href="#" class="text-secondary" aria-label="Alex Morgan 的 LinkedIn"><i class="bi bi-linkedin"></i></a>
+                  <a href="#" class="text-secondary" aria-label="Alex Morgan 的 GitHub"><i class="bi bi-github"></i></a>
+                  <a href="mailto:alex.morgan@example.com" class="text-secondary" aria-label="寄信給 Alex Morgan"><i class="bi bi-envelope"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card speaker-card h-100 text-center shadow-sm">
+              <div class="card-body p-4">
+                <img class="speaker-avatar rounded-circle mb-3" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=300&q=80" alt="Sofia Lee講者照片">
+                <h3 class="h5 fw-bold mb-1">Sofia Lee</h3>
+                <p class="text-primary fw-semibold small mb-3">數位倫理與政策研究員</p>
+                <p class="text-secondary small">研究演算法透明度、科技治理與負責任創新，連結政策與產業實務。</p>
+                <div class="d-flex justify-content-center gap-3 fs-5">
+                  <a href="#" class="text-secondary" aria-label="Sofia Lee 的 LinkedIn"><i class="bi bi-linkedin"></i></a>
+                  <a href="#" class="text-secondary" aria-label="Sofia Lee 的 Instagram"><i class="bi bi-instagram"></i></a>
+                  <a href="mailto:sofia.lee@example.com" class="text-secondary" aria-label="寄信給 Sofia Lee"><i class="bi bi-envelope"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 活動資訊區：地圖、交通、住宿 -->
+    <section id="info" class="py-5">
+      <div class="container py-lg-4">
+        <div class="text-center mb-5">
+          <h2 class="section-heading fw-bold">活動資訊</h2>
+          <p class="text-secondary mt-4 mb-0">交通便利、食宿完善，為您準備順暢的論壇體驗。</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <article class="card info-card shadow-sm">
+              <div class="map-wrap">
+                <iframe title="台北南港展覽館地圖" loading="lazy" allowfullscreen
+                  src="https://www.google.com/maps?q=Taipei+Nangang+Exhibition+Center&output=embed"></iframe>
+              </div>
+              <div class="card-body p-4">
+                <h3 class="h5"><i class="bi bi-geo-alt-fill text-primary me-2"></i>地理位置</h3>
+                <p class="text-secondary mb-2">台北南港展覽館 1館</p>
+                <p class="small mb-0">台北市南港區經貿二路1號</p>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="card info-card shadow-sm">
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="display-6 text-primary mb-3"><i class="bi bi-train-front"></i></div>
+                <h3 class="h5">交通方式</h3>
+                <ul class="text-secondary mb-4 ps-3">
+                  <li class="mb-2">捷運：板南線南港展覽館站 4 號出口</li>
+                  <li class="mb-2">高鐵／台鐵：南港站步行約 10 分鐘</li>
+                  <li>自行開車：展覽館地下停車場提供優惠停車</li>
+                </ul>
+                <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-outline-primary mt-auto rounded-pill">
+                  開啟 Google 地圖 <i class="bi bi-box-arrow-up-right ms-1"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-12 col-lg-4">
+            <article class="card info-card shadow-sm border-primary">
+              <div class="card-body p-4 d-flex flex-column">
+                <div class="display-6 text-primary mb-3"><i class="bi bi-building-check"></i></div>
+                <h3 class="h5">合作住宿優惠</h3>
+                <p class="text-secondary">推薦鄰近展覽館的四星級飯店，論壇期間享專屬價格與延後退房。</p>
+                <div class="alert alert-primary d-flex justify-content-between align-items-center mb-4">
+                  <span>折扣碼</span>
+                  <strong class="font-monospace">TECH2027</strong>
+                </div>
+                <a href="#" class="btn btn-primary mt-auto rounded-pill">
+                  查看合作飯店 <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 聯絡表單：Bootstrap 前端驗證與送出提示 -->
+    <section id="contact" class="py-5 contact-section">
+      <div class="container py-lg-4">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="text-center mb-5">
+              <h2 class="section-heading fw-bold">聯絡我們</h2>
+              <p class="text-secondary mt-4 mb-0">無論是報名、媒體或合作洽詢，都歡迎留下訊息。</p>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+              <div class="card-body p-4 p-md-5">
+                <form id="contactForm" class="needs-validation" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="name" class="form-label">姓名</label>
+                      <input type="text" class="form-control" id="name" name="name" placeholder="請輸入姓名" required>
+                      <div class="invalid-feedback">請輸入您的姓名。</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="email" class="form-label">電子郵件</label>
+                      <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+                      <div class="invalid-feedback">請輸入有效的電子郵件。</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="subject" class="form-label">主旨</label>
+                      <select class="form-select" id="subject" name="subject" required>
+                        <option value="" selected disabled>請選擇主旨</option>
+                        <option value="registration">報名相關</option>
+                        <option value="media">媒體採訪</option>
+                        <option value="partnership">贊助合作</option>
+                        <option value="other">其他問題</option>
+                      </select>
+                      <div class="invalid-feedback">請選擇聯絡主旨。</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="message" class="form-label">訊息</label>
+                      <textarea class="form-control" id="message" name="message" rows="5" placeholder="請在此留下您的問題或需求" required></textarea>
+                      <div class="invalid-feedback">請輸入訊息內容。</div>
+                    </div>
+                    <div class="col-12 text-end">
+                      <button type="submit" class="btn btn-primary px-4 rounded-pill">
+                        <i class="bi bi-send me-1"></i>送出訊息
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- 提交成功後顯示的 Alert -->
+                <div id="successAlert" class="alert alert-success alert-dismissible fade show mt-4 d-none" role="alert">
+                  <i class="bi bi-check-circle-fill me-2"></i>
+                  <strong>訊息已送出！</strong> 感謝您的聯絡，我們會盡快與您聯繫。
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="關閉"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. 深色頁尾 -->
+  <footer class="bg-dark text-light py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <a class="navbar-brand fw-bold text-light fs-5" href="#hero">
+            <i class="bi bi-stars text-info me-1"></i>2027 TECH Forum
+          </a>
+          <p class="text-light opacity-75 mt-3 mb-0">連結科技與未來，開啟下一波產業變革。</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h3 class="h6">快速連結</h3>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a class="text-light opacity-75" href="#agenda">議程</a></li>
+            <li class="mb-2"><a class="text-light opacity-75" href="#speakers">講者</a></li>
+            <li class="mb-2"><a class="text-light opacity-75" href="#info">活動資訊</a></li>
+            <li><a class="text-light opacity-75" href="#contact">聯絡我們</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h3 class="h6">聯絡資訊</h3>
+          <p class="mb-2"><i class="bi bi-envelope me-2"></i><a class="text-light opacity-75" href="mailto:hello@techforum.example">hello@techforum.example</a></p>
+          <div class="d-flex gap-3 fs-5 mt-3">
+            <a href="#" class="text-light" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-light" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-light" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="text-light" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center small opacity-75">
+        <p class="mb-2 mb-md-0">© 2026 2027 TECH Forum. All rights reserved.</p>
+        <p class="mb-0">隱私權政策｜使用條款</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JavaScript Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // 手機導覽展開後，點擊錨點連結會自動收合選單
+    const navbarCollapse = document.querySelector('#navbarContent');
+    document.querySelectorAll('#navbarContent a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const opened = bootstrap.Collapse.getInstance(navbarCollapse);
+        if (opened) opened.hide();
+      });
+    });
+
+    // Bootstrap 前端驗證；驗證成功後顯示送出提示，不會跳轉頁面
+    const contactForm = document.querySelector('#contactForm');
+    const successAlert = document.querySelector('#successAlert');
+
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+
+      if (!contactForm.checkValidity()) {
+        contactForm.classList.add('was-validated');
+        return;
+      }
+
+      successAlert.classList.remove('d-none');
+      contactForm.reset();
+      contactForm.classList.remove('was-validated');
+      successAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+</html>
